@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Effects from "@/components/Effects";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import ScrollToTop from "@/components/ScrollToTop";
 import { getContent } from "@/lib/site-content";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +25,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Header brand={c.brand} nav={c.nav} whatsapp={c.contact.whatsapp} />
       <main>{children}</main>
       <Footer content={c} />
+      <ScrollToTop />
     </div>
   );
 }
