@@ -1,0 +1,36 @@
+body { background: #f4f4f2; color: #111; }
+.admin { min-height: 100vh; display: grid; grid-template: auto 1fr / 230px 1fr; font-size: 15px; }
+.admin header { grid-column: 1 / -1; position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 20px; background: #0b0b0b; color: #fff; }
+.admin header p { margin-left: auto; color: #c4da54; }
+.admin nav { padding: 16px; display: flex; flex-direction: column; gap: 2px; align-self: start; position: sticky; top: 70px; }
+.admin nav button { text-align: left; padding: 8px 14px; border-radius: 8px; color: #222; }
+.admin nav button[aria-current="true"] { background: #111; color: #fff; }
+.admin section { padding: 28px; max-width: 820px; width: 100%; }
+.admin h1 { font-size: 1.8rem; margin-bottom: 20px; }
+.admin fieldset { border: 0; margin: 14px 0; min-width: 0; }
+.admin legend { font-weight: 600; margin-bottom: 8px; }
+.a-item { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.a-tools { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
+.a-tools strong { margin-right: auto; }
+.a-tools button { border: 1px solid #ccc; border-radius: 6px; padding: 0 10px; color: #111; }
+.a-tools button:disabled { opacity: .3; }
+.a-tools .danger { color: #b00020; }
+.a-field { display: block; margin-bottom: 14px; }
+.a-field > span { display: block; font-weight: 500; margin-bottom: 4px; }
+.admin input[type="text"], .admin input[type="password"], .admin textarea { width: 100%; padding: 10px 12px; border: 1px solid #bbb; border-radius: 8px; background: #fff; color: #111; font: inherit; }
+.admin input[type="color"] { width: 80px; height: 40px; }
+.a-check { display: flex; gap: 8px; margin-bottom: 12px; }
+.a-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.a-row img { width: 96px; height: 96px; object-fit: contain; background: #333; border-radius: 8px; }
+.a-btn { display: inline-block; cursor: pointer; border: 1px solid #999; border-radius: 99px; padding: 6px 18px; background: #fff; color: #111; text-decoration: none; font: inherit; }
+.a-btn.primary { background: #c4da54; border-color: #c4da54; font-weight: 600; }
+.a-btn:disabled { opacity: .45; cursor: default; }
+.a-hint { margin-bottom: 14px; color: #555; }
+.a-login { display: grid; grid-template: none; place-items: center; padding: 20px; }
+.a-login form { width: min(100%, 380px); background: #fff; border-radius: 16px; padding: 28px; }
+.a-login p { margin-top: 12px; color: #b00020; }
+@media (max-width: 700px) {
+  .admin:not(.a-login) { display: block; }
+  .admin nav { position: static; flex-direction: row; overflow-x: auto; white-space: nowrap; }
+  .admin section { padding: 16px; }
+}

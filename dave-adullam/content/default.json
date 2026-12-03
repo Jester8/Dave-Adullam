@@ -1,0 +1,303 @@
+{
+  "theme": {
+    "accent": "#c4da54",
+    "background": "#080808",
+    "animations": true,
+    "intro": true,
+    "cursor": true
+  },
+  "brand": {
+    "name": "Dave Adullam",
+    "logo": "/logo.png",
+    "logoMark": "/logo-mark.png"
+  },
+  "seo": {
+    "title": "Dave Adullam | Visuals That Tell Stories",
+    "description": "Documentary photography and visual storytelling in Lagos, Nigeria."
+  },
+  "nav": {
+    "home": "Home",
+    "gallery": "Gallery",
+    "about": "About Me",
+    "services": "Services",
+    "button": "Book Now"
+  },
+  "contact": {
+    "email": "daveadullam@gmail.com",
+    "phones": [
+      "+234 906 7727 433",
+      "+234 813 3462 746"
+    ],
+    "whatsapp": "https://wa.me/2349067727433",
+    "address": "46 Tapa Street, Lagos Island, Lagos, Nigeria",
+    "portfolios": [
+      {
+        "label": "Portfolio gallery",
+        "href": "https://daveadullam36.mypixieset.com/"
+      },
+      {
+        "label": "Portrait gallery",
+        "href": "https://daveadullamportrait.mypixieset.com/"
+      }
+    ],
+    "socials": []
+  },
+  "hero": {
+    "title": "Visuals That Tell Stories.",
+    "subtitle": "Documentary photography for people, institutions and communities.",
+    "button": "View Gallery",
+    "slides": [
+      {
+        "image": "/img/flags.jpg",
+        "label": "Environment"
+      },
+      {
+        "image": "/img/portrait.jpg",
+        "label": "Portrait"
+      },
+      {
+        "image": "/img/market.jpg",
+        "label": "Documentary"
+      },
+      {
+        "image": "/img/speaker.jpg",
+        "label": "Leadership"
+      },
+      {
+        "image": "/img/foodbank.jpg",
+        "label": "Documentary"
+      },
+      {
+        "image": "/img/hands.jpg",
+        "label": "Portrait"
+      }
+    ]
+  },
+  "marquee": {
+    "show": true,
+    "words": [
+      "Documentary",
+      "Leadership",
+      "Corporate",
+      "Portraits",
+      "Events",
+      "Community",
+      "Culture",
+      "Post-Production"
+    ]
+  },
+  "gallery": {
+    "show": true,
+    "title": "Gallery",
+    "button": "Open full gallery",
+    "photos": [
+      {
+        "src": "/img/portrait.jpg",
+        "w": 1757,
+        "h": 2200,
+        "title": "Studio portrait",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/foodbank.jpg",
+        "w": 936,
+        "h": 1212,
+        "title": "Lagos Food Bank outreach",
+        "category": "Documentary"
+      },
+      {
+        "src": "/img/speaker.jpg",
+        "w": 1416,
+        "h": 1770,
+        "title": "At the microphone",
+        "category": "Leadership"
+      },
+      {
+        "src": "/img/market.jpg",
+        "w": 1080,
+        "h": 1350,
+        "title": "Market day",
+        "category": "Documentary"
+      },
+      {
+        "src": "/img/hands.jpg",
+        "w": 843,
+        "h": 675,
+        "title": "Clasped hands",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/studio.jpg",
+        "w": 1272,
+        "h": 850,
+        "title": "The artist at work",
+        "category": "Documentary"
+      },
+      {
+        "src": "/img/flags.jpg",
+        "w": 1080,
+        "h": 1080,
+        "title": "Flags",
+        "category": "Environment"
+      },
+      {
+        "src": "/img/director.jpg",
+        "w": 850,
+        "h": 1272,
+        "title": "Environmental portrait",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/architecture.jpg",
+        "w": 2200,
+        "h": 1467,
+        "title": "Glass and sky",
+        "category": "Environment"
+      }
+    ]
+  },
+  "films": {
+    "show": true,
+    "title": "Films",
+    "items": [
+      {
+        "title": "Highlight",
+        "link": "https://drive.google.com/file/d/1PlxQea3loJRoWtuKAfDgUiF_w4AO_d9E/view"
+      },
+      {
+        "title": "PSG Girl 01",
+        "link": "https://drive.google.com/file/d/1RhzmzZVrQ_n2eRo2l81O7KkvuJS-w0B3/view"
+      },
+      {
+        "title": "Afotamodi",
+        "link": "https://drive.google.com/file/d/16cub5Cnq5iOu6oPGQhfrruE0xKviftKv/view"
+      }
+    ]
+  },
+  "testimonials": {
+    "show": true,
+    "title": "What Clients Say",
+    "items": []
+  },
+  "faq": {
+    "show": true,
+    "title": "Frequently Asked Questions",
+    "items": [
+      {
+        "question": "How do I book a session?",
+        "answer": "Send a message on WhatsApp or email with your date, location and what the images need to achieve. Every assignment starts with a conversation."
+      },
+      {
+        "question": "When is my booking confirmed?",
+        "answer": "Once the brief, date and terms have been agreed in writing."
+      },
+      {
+        "question": "How will I receive my photos?",
+        "answer": "As a carefully selected and edited set, delivered digitally and ready to use."
+      },
+      {
+        "question": "How long does it take to receive my photos?",
+        "answer": "It depends on the size of the assignment. The delivery date is agreed with you before the shoot."
+      }
+    ]
+  },
+  "clients": {
+    "show": true,
+    "title": "Clients & Partners",
+    "items": [
+      {
+        "name": "PZ Cussons Nigeria",
+        "work": "Corporate & Leadership Documentation"
+      },
+      {
+        "name": "Lagos Food Bank Initiative",
+        "work": "Social Impact & Community Documentation"
+      },
+      {
+        "name": "22Bet Nigeria",
+        "work": "Brand & Event Documentation"
+      },
+      {
+        "name": "Fanfaro Fest",
+        "work": "Cultural & Event Documentation"
+      },
+      {
+        "name": "Jollof & Palmie, Lagos",
+        "work": "Lifestyle & Event Documentation"
+      },
+      {
+        "name": "Bad Gang Bikers",
+        "work": "Community & Lifestyle Documentation"
+      },
+      {
+        "name": "Otunba Christopher Adebayo Alao-Akala",
+        "work": "Former Governor of Oyo State, Leadership Documentation"
+      }
+    ]
+  },
+  "about": {
+    "title": "About Dave Adullam",
+    "image": "/img/hands.jpg",
+    "paragraphs": [
+      "Dave Adullam is a documentary photography and visual storytelling brand focused on people, institutions, communities and the stories that connect them.",
+      "We create purposeful visual documentation for organizations, brands, public figures and initiatives, capturing moments with context, authenticity and visual clarity.",
+      "From corporate environments and leadership engagements to community initiatives, cultural events and people-focused stories, we approach each assignment with an emphasis on context, authenticity and storytelling."
+    ]
+  },
+  "director": {
+    "show": true,
+    "label": "Creative Director",
+    "name": "Dimeji Babatunde",
+    "image": "/img/director.jpg",
+    "paragraphs": [
+      "With over six years of professional practice, Dimeji Babatunde is a photographer and visual storyteller with a background in portrait and documentary photography. A graduate of the University of Ilorin, his practice has developed around a strong interest in people, expression, environment and visual detail.",
+      "His strength lies in moving between the intentionality of portrait photography and the unpredictability of documentary work, knowing when to direct, when to observe, and when to simply let a moment unfold.",
+      "As Creative Director of Dave Adullam, Dimeji brings this perspective into every assignment, shaping the visual language, directing production and maintaining the quality of the final work."
+    ],
+    "quote": "Make the image feel considered, not manufactured."
+  },
+  "services": {
+    "title": "What We Do",
+    "items": [
+      {
+        "title": "Documentary Photography",
+        "image": "/img/foodbank.jpg",
+        "text": "We document people, communities, organizations, programmes and real-life experiences, creating visual stories that capture both the moment and the context behind it."
+      },
+      {
+        "title": "Leadership & Corporate Documentation",
+        "image": "/img/speaker.jpg",
+        "text": "Professional visual documentation for executives, corporate leadership, organizations and institutional engagements."
+      },
+      {
+        "title": "Portrait & Environmental Photography",
+        "image": "/img/portrait.jpg",
+        "text": "Authentic portraits that communicate personality, identity, leadership and environment."
+      },
+      {
+        "title": "Post-Production",
+        "image": "/img/studio.jpg",
+        "text": "Professional selection, editing, colour correction and preparation of images for digital, print, social media, publications and institutional communications."
+      }
+    ],
+    "approachTitle": "Our Approach",
+    "approachText": "Every assignment starts with a conversation. We take time to understand the brief, the people involved, the environment and what the final images need to achieve. From there we plan the coverage, work discreetly on location, identify the moments worth preserving, and carefully edit the final set.",
+    "steps": [
+      "Understand the assignment",
+      "Document it thoughtfully",
+      "Deliver work ready to be used"
+    ]
+  },
+  "cta": {
+    "kicker": "Where powerful stories meet photography",
+    "title": "Let’s work together",
+    "text": "Every assignment starts with a conversation. Tell us about yours.",
+    "button": "Get in Touch",
+    "link": "See our services"
+  },
+  "footer": {
+    "contactTitle": "Contact",
+    "studioTitle": "Studio",
+    "rights": "All rights reserved."
+  }
+}
