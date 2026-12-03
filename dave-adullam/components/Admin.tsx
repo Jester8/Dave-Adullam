@@ -235,6 +235,7 @@ export default function Admin() {
   const [message, setMessage] = useState("");
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -290,7 +291,26 @@ export default function Admin() {
       <div className="admin a-login">
         <form onSubmit={login}>
           <h1>Admin sign in</h1>
-          <label className="a-field"><span>Password</span><input type="password" name="password" required autoFocus autoComplete="current-password" /></label>
+          <label className="a-field">
+            <span>Password</span>
+            <div className="a-password-control">
+              <input type={showPassword ? "text" : "password"} name="password" required autoFocus autoComplete="current-password" />
+              <button type="button" className="a-password-toggle" aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword} onClick={() => setShowPassword((visible) => !visible)}>
+                {showPassword ? (
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                    <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5.2 0 8.6 5 9.5 7-.4.9-1.3 2.3-2.7 3.6M6.2 6.2C3.9 7.6 2.7 10 2.5 12c.9 2 4.3 7 9.5 7 1 0 2-.2 2.9-.6" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                )}
+              </button>
+            </div>
+          </label>
           <button className="a-btn primary">Sign in</button>
           <p role="alert">{message}</p>
         </form>

@@ -2,7 +2,7 @@
 
 ## Run on your computer
     npm install
-    cp .env.example .env.local     # then type a password after ADMIN_PASSWORD=
+    cp .env.example .env.local     # set your own unique password after ADMIN_PASSWORD=
     npm run dev
 
 Website: http://localhost:3000  |  Admin: http://localhost:3000/admin

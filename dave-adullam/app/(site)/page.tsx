@@ -13,7 +13,7 @@ export default async function Home() {
       {c.gallery.show && (
         <section className="section">
           <Title>{c.gallery.title}</Title>
-          <Gallery photos={c.gallery.photos.slice(0, 9)} view="grid" />
+          <Gallery photos={c.gallery.photos.slice(0, 10)} view="grid" />
           <p className="center"><Link className="btn outline" href="/gallery">{c.gallery.button}</Link></p>
         </section>
       )}

@@ -18,6 +18,11 @@ body { background: #f4f4f2; color: #111; }
 .a-field { display: block; margin-bottom: 14px; }
 .a-field > span { display: block; font-weight: 500; margin-bottom: 4px; }
 .admin input[type="text"], .admin input[type="password"], .admin textarea { width: 100%; padding: 10px 12px; border: 1px solid #bbb; border-radius: 8px; background: #fff; color: #111; font: inherit; }
+.a-password-control { position: relative; }
+.admin .a-password-control input { padding-right: 44px; }
+.a-password-toggle { position: absolute; top: 50%; right: 8px; display: grid; place-items: center; width: 32px; height: 32px; transform: translateY(-50%); border-radius: 50%; color: #555; }
+.a-password-toggle:hover { background: #eee; color: #111; }
+.a-password-toggle svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .admin input[type="color"] { width: 80px; height: 40px; }
 .a-check { display: flex; gap: 8px; margin-bottom: 12px; }
 .a-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
