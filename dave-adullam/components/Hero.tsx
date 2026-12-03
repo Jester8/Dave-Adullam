@@ -1,57 +1,70 @@
 "use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { embedUrl, type Content } from "@/lib/content";
+import type { Content } from "@/lib/content";
 import Split from "./Split";
 
-type HeroSlide = { image: string; label: string; video?: string };
+export default function Hero({ hero }: { hero: Content["hero"] }) {
+  const slides = hero.slides.filter((slide) => slide.image);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
 
-export default function Hero({ hero, films }: { hero: Content["hero"]; films: Content["films"]["items"] }) {
-  const slides: HeroSlide[] = hero.slides.filter((s) => s.image).map((s) => ({ image: s.image, label: s.label }));
-  const firstFilm = films.map((film) => ({ ...film, url: embedUrl(film.link) })).find((film) => film.url);
-  if (slides.length && firstFilm?.url) {
-    slides.splice(1, 0, { image: slides[0].image, label: firstFilm.title || "Film", video: firstFilm.url });
-  }
-  const [[i, prev], set] = useState([0, -1]);
-  const go = (n: number) => set(([now, before]) => (n === now ? [now, before] : [n, now]));
   useEffect(() => {
-    if (slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setTimeout(() => go((i + 1) % slides.length), slides[i]?.video ? 12000 : 5000);
-    return () => clearTimeout(t);
-  }, [i, slides.length, slides[i]?.video]);
+    if (slides.length < 2 || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      setActive((current) => (current + 1) % slides.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [slides.length, paused]);
+
+  const move = (offset: number) => {
+    setActive((current) => (current + offset + slides.length) % slides.length);
+  };
 
   return (
     <section className="hero">
-      {slides.map((s, n) => (
-        <div key={n} className={n === i ? "slide on" : n === prev ? "slide was" : "slide"}>
-          {s.video && (n === i || n === prev) ? (
-            <iframe
-              className="hero-video"
-              src={`${s.video}${s.video.includes("?") ? "&" : "?"}autoplay=1&mute=1`}
-              title={`${s.label} video`}
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-            />
-          ) : (
-            <Image src={s.image} alt={n === i ? s.label : ""} fill sizes="100vw" priority={n === 0} />
-          )}
-        </div>
+      {slides.map((slide, index) => (
+        <Image
+          key={`${slide.image}-${index}`}
+          className={`hero-background hero-slide${index === active ? " is-active" : ""}`}
+          src={slide.image}
+          alt=""
+          fill
+          priority={index === 0}
+          sizes="100vw"
+          aria-hidden={index !== active}
+        />
       ))}
       <div className="hero-copy">
-        {slides[i] && <p className="kicker" key={i}>{String(i + 1).padStart(2, "0")} / {slides[i].label}</p>}
         <h1><Split text={hero.title} /></h1>
         <p className="sub">{hero.subtitle}</p>
         <Link className="btn" href="/gallery">{hero.button}</Link>
       </div>
-      <div className="thumbs">
-        {slides.map((s, n) => (
-          <button key={n} className={n === i ? "on" : ""} onClick={() => go(n)} aria-label={`Show ${s.label}${s.video ? " video" : ""}`}>
-            <Image src={s.image} alt="" fill sizes="80px" />
-            {s.video && <span className="thumb-video-icon" aria-hidden="true">▶</span>}
+      {slides.length > 1 && (
+        <div className="hero-controls" role="group" aria-label="Hero photo controls">
+          <span className="hero-count" aria-live="off">
+            {String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+          </span>
+          <button type="button" aria-label="Previous hero photo" onClick={() => move(-1)}>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
           </button>
-        ))}
-      </div>
+          <button
+            type="button"
+            aria-label={paused ? "Resume hero slideshow" : "Pause hero slideshow"}
+            aria-pressed={paused}
+            onClick={() => setPaused((value) => !value)}
+          >
+            {paused
+              ? <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 10 6-10 6V6Z" /></svg>
+              : <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg>}
+          </button>
+          <button type="button" aria-label="Next hero photo" onClick={() => move(1)}>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+        </div>
+      )}
     </section>
   );
 }
