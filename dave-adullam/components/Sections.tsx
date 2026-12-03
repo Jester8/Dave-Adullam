@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Carousel from "./Carousel";
+import FilmSlider from "./FilmSlider";
 import { Content, embedUrl } from "@/lib/content";
 
 function PhotoCollage({ photos, className }: { photos: Content["gallery"]["photos"]; className: string }) {
@@ -59,14 +60,7 @@ export function Films({ c }: { c: Content }) {
   return (
     <section className="section">
       <Title>{c.films.title}</Title>
-      <div className="films">
-        {items.map((f, i) => (
-          <figure key={i} data-reveal>
-            <iframe src={f.url!} title={f.title} allow="autoplay; fullscreen" allowFullScreen loading="lazy" />
-            <figcaption>{f.title}</figcaption>
-          </figure>
-        ))}
-      </div>
+      <FilmSlider films={items.map((film) => ({ title: film.title, url: film.url! }))} />
     </section>
   );
 }

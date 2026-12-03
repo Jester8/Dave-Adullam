@@ -8,7 +8,7 @@ export default async function Home() {
   const c = await getContent();
   return (
     <>
-      <Hero hero={c.hero} />
+      <Hero hero={c.hero} films={c.films.items} />
       <Marquee c={c} />
       {c.gallery.show && (
         <section className="section">
