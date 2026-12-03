@@ -22,6 +22,25 @@ export function Title({ children }: { children: React.ReactNode }) {
   return <h2 className="title" data-reveal><span>{children}</span></h2>;
 }
 
+export function AboutPreview({ c }: { c: Content }) {
+  const { about } = c;
+  return (
+    <section className="section split home-about">
+      <div>
+        <p className="kicker">About Me</p>
+        <Title>{about.title}</Title>
+        {about.paragraphs.slice(0, 2).map((paragraph, i) => <p key={i} data-reveal>{paragraph}</p>)}
+        <Link className="btn outline" href="/about">More About Dave</Link>
+      </div>
+      {about.image && (
+        <div className="frame wide" data-reveal>
+          <Image src={about.image} alt={about.title} fill sizes="(max-width: 800px) 100vw, 50vw" />
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function Marquee({ c }: { c: Content }) {
   const { show, words } = c.marquee;
   if (!show || !words.length) return null;

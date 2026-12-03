@@ -95,6 +95,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 01",
+        "collection": "Sammy",
         "category": "Portrait"
       },
       {
@@ -102,6 +103,7 @@
         "w": 1500,
         "h": 1878,
         "title": "Portrait session 02",
+        "collection": "Sammy",
         "category": "Portrait"
       },
       {
@@ -109,6 +111,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 03",
+        "collection": "Sammy",
         "category": "Portrait"
       },
       {
@@ -116,6 +119,7 @@
         "w": 1500,
         "h": 1878,
         "title": "Portrait session 04",
+        "collection": "Sammy",
         "category": "Portrait"
       },
       {
@@ -123,6 +127,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 05",
+        "collection": "Sammy",
         "category": "Portrait"
       },
       {
@@ -130,6 +135,7 @@
         "w": 1500,
         "h": 1878,
         "title": "Portrait session 06",
+        "collection": "Sammy",
         "category": "Portrait"
       },
       {
@@ -137,6 +143,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 07",
+        "collection": "Evening Portraits",
         "category": "Portrait"
       },
       {
@@ -144,6 +151,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 08",
+        "collection": "Evening Portraits",
         "category": "Portrait"
       },
       {
@@ -151,6 +159,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 09",
+        "collection": "Evening Portraits",
         "category": "Portrait"
       },
       {
@@ -158,6 +167,7 @@
         "w": 1500,
         "h": 1875,
         "title": "Portrait session 10",
+        "collection": "Evening Portraits",
         "category": "Portrait"
       },
       {
@@ -165,6 +175,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 11",
+        "collection": "Evening Portraits",
         "category": "Portrait"
       },
       {
@@ -172,6 +183,7 @@
         "w": 1500,
         "h": 2190,
         "title": "Portrait session 12",
+        "collection": "Evening Portraits",
         "category": "Portrait"
       },
       {
@@ -179,6 +191,7 @@
         "w": 1500,
         "h": 2190,
         "title": "Portrait session 13",
+        "collection": "Evening Portraits",
         "category": "Portrait"
       },
       {
@@ -186,6 +199,7 @@
         "w": 1500,
         "h": 2167,
         "title": "Portrait session 14",
+        "collection": "Evening Portraits",
         "category": "Portrait"
       },
       {
@@ -193,6 +207,7 @@
         "w": 1500,
         "h": 1875,
         "title": "Portrait session 15",
+        "collection": "Evening Portraits",
         "category": "Portrait"
       },
       {
@@ -200,6 +215,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 16",
+        "collection": "Editorial Portraits",
         "category": "Portrait"
       },
       {
@@ -207,6 +223,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 17",
+        "collection": "Editorial Portraits",
         "category": "Portrait"
       },
       {
@@ -214,6 +231,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 18",
+        "collection": "Editorial Portraits",
         "category": "Portrait"
       },
       {
@@ -221,6 +239,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 19",
+        "collection": "Editorial Portraits",
         "category": "Portrait"
       },
       {
@@ -228,6 +247,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 20",
+        "collection": "Editorial Portraits",
         "category": "Portrait"
       },
       {
@@ -235,6 +255,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 21",
+        "collection": "Editorial Portraits",
         "category": "Portrait"
       },
       {
@@ -242,6 +263,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 22",
+        "collection": "Editorial Portraits",
         "category": "Portrait"
       },
       {
@@ -249,6 +271,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 23",
+        "collection": "Editorial Portraits",
         "category": "Portrait"
       },
       {
@@ -256,6 +279,7 @@
         "w": 1500,
         "h": 2249,
         "title": "Portrait session 24",
+        "collection": "Gentleman's Portraits",
         "category": "Portrait"
       },
       {
@@ -263,6 +287,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 25",
+        "collection": "Gentleman's Portraits",
         "category": "Portrait"
       },
       {
@@ -270,6 +295,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 26",
+        "collection": "Gentleman's Portraits",
         "category": "Portrait"
       },
       {
@@ -277,6 +303,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 27",
+        "collection": "Gentleman's Portraits",
         "category": "Portrait"
       },
       {
@@ -284,6 +311,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 28",
+        "collection": "Gentleman's Portraits",
         "category": "Portrait"
       },
       {
@@ -291,6 +319,7 @@
         "w": 1500,
         "h": 2250,
         "title": "Portrait session 29",
+        "collection": "Gentleman's Portraits",
         "category": "Portrait"
       },
       {
@@ -298,6 +327,7 @@
         "w": 1500,
         "h": 1000,
         "title": "Portrait session 30",
+        "collection": "On the Water",
         "category": "Portrait"
       },
       {
@@ -305,6 +335,7 @@
         "w": 1500,
         "h": 1000,
         "title": "Portrait session 31",
+        "collection": "On the Water",
         "category": "Portrait"
       },
       {
@@ -312,6 +343,7 @@
         "w": 1757,
         "h": 2200,
         "title": "Studio portrait",
+        "collection": "Portraits",
         "category": "Portrait"
       },
       {
@@ -319,6 +351,7 @@
         "w": 936,
         "h": 1212,
         "title": "Lagos Food Bank outreach",
+        "collection": "Community Stories",
         "category": "Documentary"
       },
       {
@@ -326,6 +359,7 @@
         "w": 1416,
         "h": 1770,
         "title": "At the microphone",
+        "collection": "Leadership & Impact",
         "category": "Leadership"
       },
       {
@@ -333,6 +367,7 @@
         "w": 1080,
         "h": 1350,
         "title": "Market day",
+        "collection": "Community Stories",
         "category": "Documentary"
       },
       {
@@ -340,6 +375,7 @@
         "w": 843,
         "h": 675,
         "title": "Clasped hands",
+        "collection": "Portraits",
         "category": "Portrait"
       },
       {
@@ -347,6 +383,7 @@
         "w": 1272,
         "h": 850,
         "title": "The artist at work",
+        "collection": "Behind the Scenes",
         "category": "Documentary"
       },
       {
@@ -354,6 +391,7 @@
         "w": 1080,
         "h": 1080,
         "title": "Flags",
+        "collection": "Places & Environment",
         "category": "Environment"
       },
       {
@@ -361,6 +399,7 @@
         "w": 850,
         "h": 1272,
         "title": "Environmental portrait",
+        "collection": "Leadership & Impact",
         "category": "Portrait"
       },
       {
@@ -368,6 +407,7 @@
         "w": 2200,
         "h": 1467,
         "title": "Glass and sky",
+        "collection": "Places & Environment",
         "category": "Environment"
       }
     ]

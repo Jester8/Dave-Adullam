@@ -26,6 +26,10 @@ body { background: #f4f4f2; color: #111; }
 .a-btn.primary { background: #c4da54; border-color: #c4da54; font-weight: 600; }
 .a-btn:disabled { opacity: .45; cursor: default; }
 .a-hint { margin-bottom: 14px; color: #555; }
+.a-collections { display: grid; gap: 12px; margin: 12px 0 20px; }
+.a-collection { padding: 14px; border: 1px solid #ddd; border-radius: 12px; background: #f9f9f7; }
+.a-collection-title { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.a-collection-title span { color: #666; font-size: .9rem; }
 .a-login { display: grid; grid-template: none; place-items: center; padding: 20px; }
 .a-login form { width: min(100%, 380px); background: #fff; border-radius: 16px; padding: 28px; }
 .a-login p { margin-top: 12px; color: #b00020; }

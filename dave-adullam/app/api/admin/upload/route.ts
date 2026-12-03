@@ -14,7 +14,7 @@ export async function POST(req: Request) {
   if (!signedIn(req)) return deny("Please sign in", 401);
   const file = (await req.formData().catch(() => null))?.get("file");
   if (!(file instanceof Blob)) return deny("No file received", 400);
-  if (file.size > 4_000_000) return deny("Image is larger than 4 MB", 413);
+  if (file.size > 1_000_000) return deny("Image is larger than 1 MB", 413);
   const data = Buffer.from(await file.arrayBuffer());
   const kind = sniff(data);
   if (!kind) return deny("Use a JPG, PNG or WebP image", 415);

@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { Content, imageKeys, templates } from "@/lib/content";
+import { Content, imageKeys, Photo, templates } from "@/lib/content";
 
 type Json = any; // the editor walks any shape of content
 
@@ -11,7 +11,7 @@ const sectionNames: Record<string, string> = {
   cta: "Call to action", footer: "Footer",
 };
 const fieldNames: Record<string, string> = {
-  src: "Photo", w: "Width", h: "Height", logoMark: "Small logo (menu bar)", whatsapp: "WhatsApp link (used by booking buttons)",
+  src: "Photo", w: "Width", h: "Height", collection: "Collection name", logoMark: "Small logo (menu bar)", whatsapp: "WhatsApp link (used by booking buttons)",
   href: "Link", show: "Show this section", intro: "Opening animation",
   animations: "All animations", accent: "Accent colour", background: "Background colour (keep it dark)", kicker: "Small heading",
 };
@@ -24,24 +24,44 @@ async function api(url: string, init?: RequestInit) {
   return data;
 }
 
+const MAX_IMAGE_BYTES = 1_000_000;
+
 // Shrinks large camera files in the browser before uploading.
 async function upload(file: File) {
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    throw new Error("Use a JPG, PNG or WebP image.");
+  }
   const bitmap = await createImageBitmap(file);
   const keepAlpha = file.type !== "image/jpeg";
   let max = keepAlpha ? 1600 : 2400;
-  let blob: Blob, w: number, h: number;
-  do {
-    const k = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
-    w = Math.round(bitmap.width * k); h = Math.round(bitmap.height * k);
-    const canvas = Object.assign(document.createElement("canvas"), { width: w, height: h });
-    canvas.getContext("2d")!.drawImage(bitmap, 0, 0, w, h);
-    blob = await new Promise<Blob>((r) => canvas.toBlob((b) => r(b!), keepAlpha ? "image/webp" : "image/jpeg", 0.86));
-    max = Math.round(max * 0.75);
-  } while (blob.size > 3_900_000);
-  const form = new FormData();
-  form.append("file", blob);
-  const { url } = await api("/api/admin/upload", { method: "POST", body: form });
-  return { url: url as string, w, h };
+  let blob: Blob | null = null, w = 0, h = 0;
+  try {
+    while (true) {
+      const k = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
+      w = Math.max(1, Math.round(bitmap.width * k));
+      h = Math.max(1, Math.round(bitmap.height * k));
+      const canvas = Object.assign(document.createElement("canvas"), { width: w, height: h });
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("Could not prepare this image for upload.");
+      context.drawImage(bitmap, 0, 0, w, h);
+      const compressed = await new Promise<Blob>((resolve, reject) =>
+        canvas.toBlob((result) => result ? resolve(result) : reject(new Error("Could not compress this image.")),
+          keepAlpha ? "image/webp" : "image/jpeg", 0.84),
+      );
+      if (compressed.size <= MAX_IMAGE_BYTES) {
+        blob = compressed;
+        break;
+      }
+      if (max <= 256) throw new Error("This image could not be reduced below 1 MB.");
+      max = Math.max(256, Math.floor(max * 0.75));
+    }
+    const form = new FormData();
+    form.append("file", blob);
+    const { url } = await api("/api/admin/upload", { method: "POST", body: form });
+    return { url: url as string, w, h };
+  } finally {
+    bitmap.close();
+  }
 }
 
 function FilePick({ text, multiple, onFiles }: { text: string; multiple?: boolean; onFiles: (f: File[]) => Promise<void> }) {
@@ -65,6 +85,65 @@ function FilePick({ text, multiple, onFiles }: { text: string; multiple?: boolea
 
 type Change = (fn: (old: Json) => Json) => void;
 
+const collectionName = (photo: Photo) => photo.collection?.trim() || photo.category || "Portfolio";
+
+function CollectionManager({ photos, change }: { photos: Photo[]; change: Change }) {
+  const groups = photos.reduce<{ name: string; count: number }[]>((result, photo) => {
+    const name = collectionName(photo);
+    const existing = result.find((group) => group.name === name);
+    if (existing) existing.count += 1;
+    else result.push({ name, count: 1 });
+    return result;
+  }, []);
+
+  return (
+    <div className="a-collections">
+      <p className="a-hint">Rename a collection or add photos directly to it. Each image is compressed to 1 MB or less; press Save changes to publish edits.</p>
+      {groups.map((group) => (
+        <CollectionManagerItem
+          key={group.name}
+          name={group.name}
+          count={group.count}
+          onRename={(nextName) => change((old) => old.map((photo: Photo) =>
+            collectionName(photo) === group.name ? { ...photo, collection: nextName } : photo,
+          ))}
+          onUpload={async (files) => {
+            for (const file of files) {
+              const { url, w, h } = await upload(file);
+              change((old) => [...old, {
+                src: url, w, h, title: file.name.replace(/\.\w+$/, ""), category: "Portrait", collection: group.name,
+              }]);
+            }
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function CollectionManagerItem({ name, count, onRename, onUpload }: {
+  name: string;
+  count: number;
+  onRename: (name: string) => void;
+  onUpload: (files: File[]) => Promise<void>;
+}) {
+  const [nextName, setNextName] = useState(name);
+  return (
+    <div className="a-collection">
+      <div className="a-collection-title"><strong>{name}</strong><span>{count} {count === 1 ? "photo" : "photos"}</span></div>
+      <label className="a-field">
+        <span>Collection name</span>
+        <input type="text" value={nextName} onChange={(e) => setNextName(e.target.value)} />
+      </label>
+      <div className="a-row">
+        <button type="button" className="a-btn" disabled={!nextName.trim() || nextName.trim() === name}
+          onClick={() => onRename(nextName.trim())}>Rename collection</button>
+        <FilePick text="Add photos to collection" multiple onFiles={onUpload} />
+      </div>
+    </div>
+  );
+}
+
 function Field({ name, path, value, change }: { name: string; path: string; value: Json; change: Change }) {
   const child = (key: string | number): Change => (fn) =>
     change((old) => {
@@ -83,6 +162,7 @@ function Field({ name, path, value, change }: { name: string; path: string; valu
     return (
       <fieldset>
         <legend>{label(name)} ({value.length})</legend>
+        {path === "gallery.photos" && <CollectionManager photos={value as Photo[]} change={change} />}
         {value.map((item, i) => (
           <div className="a-item" key={i}>
             <div className="a-tools">

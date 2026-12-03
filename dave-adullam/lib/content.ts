@@ -1,6 +1,6 @@
 import defaults from "@/content/default.json";
 
-export type Photo = { src: string; w: number; h: number; title: string; category: string };
+export type Photo = { src: string; w: number; h: number; title: string; category: string; collection?: string };
 type Defaults = Omit<typeof defaults, "contact"> & {
   contact: Omit<(typeof defaults)["contact"], "socials"> & { socials: { label: string; href: string }[] };
 };
@@ -17,7 +17,7 @@ export const templates: Record<string, unknown> = {
   "contact.portfolios": { label: "", href: "" },
   "hero.slides": { image: "", label: "" },
   "marquee.words": "",
-  "gallery.photos": { src: "", w: 1200, h: 1500, title: "", category: "Portrait" },
+  "gallery.photos": { src: "", w: 1200, h: 1500, title: "", category: "Portrait", collection: "" },
   "films.items": { title: "", link: "" },
   "testimonials.items": { quote: "", name: "", role: "" },
   "faq.items": { question: "", answer: "" },
