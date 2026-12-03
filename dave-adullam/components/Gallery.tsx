@@ -25,7 +25,7 @@ export default function Gallery({ photos }: { photos: Photo[] }) {
       <div className="masonry">
         {shown.map((p, n) => (
           <div key={cat + p.src + n} className="cell" data-reveal style={{ transitionDelay: `${(n % 3) * 110}ms` }}>
-            <button className="tile" data-tilt onClick={() => setActive(n)}>
+            <button className="tile" onClick={() => setActive(n)}>
               <Image src={p.src} alt={p.title} width={p.w} height={p.h} sizes="(max-width: 800px) 50vw, 33vw" />
               <span>{p.title}</span>
             </button>

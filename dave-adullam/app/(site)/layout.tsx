@@ -20,7 +20,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       {theme.animations && theme.intro && c.brand.logo && (
         <div className="intro" aria-hidden="true"><img src={c.brand.logo} alt="" /><i /></div>
       )}
-      {theme.animations && <Effects cursor={theme.cursor} />}
+      {theme.animations && <Effects />}
       <Header brand={c.brand} nav={c.nav} whatsapp={c.contact.whatsapp} />
       <main>{children}</main>
       <Footer content={c} />

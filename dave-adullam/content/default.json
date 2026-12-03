@@ -3,8 +3,7 @@
     "accent": "#c4da54",
     "background": "#080808",
     "animations": true,
-    "intro": true,
-    "cursor": true
+    "intro": true
   },
   "brand": {
     "name": "Dave Adullam",
@@ -48,28 +47,28 @@
     "button": "View Gallery",
     "slides": [
       {
-        "image": "/img/flags.jpg",
-        "label": "Environment"
-      },
-      {
-        "image": "/img/portrait.jpg",
+        "image": "/img/portrait-session-02.jpg",
         "label": "Portrait"
       },
       {
-        "image": "/img/market.jpg",
-        "label": "Documentary"
+        "image": "/img/portrait-session-07.jpg",
+        "label": "Editorial"
       },
       {
-        "image": "/img/speaker.jpg",
-        "label": "Leadership"
+        "image": "/img/portrait-session-16.jpg",
+        "label": "Studio"
       },
       {
-        "image": "/img/foodbank.jpg",
-        "label": "Documentary"
-      },
-      {
-        "image": "/img/hands.jpg",
+        "image": "/img/portrait-session-21.jpg",
         "label": "Portrait"
+      },
+      {
+        "image": "/img/portrait-session-28.jpg",
+        "label": "Environmental"
+      },
+      {
+        "image": "/img/portrait-session-30.jpg",
+        "label": "On Location"
       }
     ]
   },
@@ -91,6 +90,223 @@
     "title": "Gallery",
     "button": "Open full gallery",
     "photos": [
+      {
+        "src": "/img/portrait-session-01.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 01",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-02.jpg",
+        "w": 1500,
+        "h": 1878,
+        "title": "Portrait session 02",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-03.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 03",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-04.jpg",
+        "w": 1500,
+        "h": 1878,
+        "title": "Portrait session 04",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-05.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 05",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-06.jpg",
+        "w": 1500,
+        "h": 1878,
+        "title": "Portrait session 06",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-07.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 07",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-08.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 08",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-09.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 09",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-10.jpg",
+        "w": 1500,
+        "h": 1875,
+        "title": "Portrait session 10",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-11.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 11",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-12.jpg",
+        "w": 1500,
+        "h": 2190,
+        "title": "Portrait session 12",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-13.jpg",
+        "w": 1500,
+        "h": 2190,
+        "title": "Portrait session 13",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-14.jpg",
+        "w": 1500,
+        "h": 2167,
+        "title": "Portrait session 14",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-15.jpg",
+        "w": 1500,
+        "h": 1875,
+        "title": "Portrait session 15",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-16.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 16",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-17.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 17",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-18.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 18",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-19.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 19",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-20.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 20",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-21.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 21",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-22.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 22",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-23.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 23",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-24.jpg",
+        "w": 1500,
+        "h": 2249,
+        "title": "Portrait session 24",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-25.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 25",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-26.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 26",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-27.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 27",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-28.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 28",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-29.jpg",
+        "w": 1500,
+        "h": 2250,
+        "title": "Portrait session 29",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-30.jpg",
+        "w": 1500,
+        "h": 1000,
+        "title": "Portrait session 30",
+        "category": "Portrait"
+      },
+      {
+        "src": "/img/portrait-session-31.jpg",
+        "w": 1500,
+        "h": 1000,
+        "title": "Portrait session 31",
+        "category": "Portrait"
+      },
       {
         "src": "/img/portrait.jpg",
         "w": 1757,

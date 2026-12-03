@@ -7,9 +7,9 @@ export default function Carousel({ children }: { children: React.ReactNode }) {
   return (
     <>
       <div className="quotes" ref={track}>{children}</div>
-      <div className="arrows">
-        <button onClick={() => move(-1)} aria-label="Previous testimonial">‹</button>
-        <button onClick={() => move(1)} aria-label="Next testimonial">›</button>
+      <div className="carousel-controls">
+        <button onClick={() => move(-1)} aria-label="Previous testimonial">Previous</button>
+        <button onClick={() => move(1)} aria-label="Next testimonial">Next</button>
       </div>
     </>
   );
