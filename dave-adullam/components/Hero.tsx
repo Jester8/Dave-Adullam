@@ -2,22 +2,41 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Content } from "@/lib/content";
 import Split from "./Split";
 
 export default function Hero({ hero }: { hero: Content["hero"] }) {
-  const slides = hero.slides.filter((slide) => slide.image);
+  const slides = [
+    ...(hero.video ? [{ type: "video" as const, src: hero.video }] : []),
+    ...hero.slides.filter((slide) => slide.image)
+      .map((slide) => ({ type: "image" as const, src: slide.image })),
+  ];
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const activeIsVideo = slides[active]?.type === "video";
+  const poster = hero.slides.find((slide) => slide.image)?.image;
 
   useEffect(() => {
     if (slides.length < 2 || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
+    const duration = activeIsVideo ? 20_000 : 6_500;
+    const timer = window.setTimeout(() => {
       setActive((current) => (current + 1) % slides.length);
-    }, 6500);
-    return () => window.clearInterval(timer);
-  }, [slides.length, paused]);
+    }, duration);
+    return () => window.clearTimeout(timer);
+  }, [active, activeIsVideo, slides.length, paused]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!activeIsVideo) {
+      video.pause();
+      return;
+    }
+    video.currentTime = 0;
+    void video.play().catch((error: unknown) => console.error("Could not play hero video", error));
+  }, [active, activeIsVideo]);
 
   const move = (offset: number) => {
     setActive((current) => (current + offset + slides.length) % slides.length);
@@ -26,16 +45,32 @@ export default function Hero({ hero }: { hero: Content["hero"] }) {
   return (
     <section className="hero">
       {slides.map((slide, index) => (
-        <Image
-          key={`${slide.image}-${index}`}
-          className={`hero-background hero-slide${index === active ? " is-active" : ""}`}
-          src={slide.image}
-          alt=""
-          fill
-          priority={index === 0}
-          sizes="100vw"
-          aria-hidden={index !== active}
-        />
+        slide.type === "video" ? (
+          <video
+            key={`video-${slide.src}`}
+            ref={videoRef}
+            className={`hero-background hero-slide${index === active ? " is-active" : ""}`}
+            src={slide.src}
+            poster={poster}
+            autoPlay={index === active}
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden={index !== active}
+          />
+        ) : (
+          <Image
+            key={`${slide.src}-${index}`}
+            className={`hero-background hero-slide${index === active ? " is-active" : ""}`}
+            src={slide.src}
+            alt=""
+            fill
+            priority={index === active}
+            sizes="100vw"
+            aria-hidden={index !== active}
+          />
+        )
       ))}
       <div className="hero-copy">
         <h1><Split text={hero.title} /></h1>
@@ -43,7 +78,7 @@ export default function Hero({ hero }: { hero: Content["hero"] }) {
         <Link className="btn" href="/gallery">{hero.button}</Link>
       </div>
       {slides.length > 1 && (
-        <div className="hero-controls" role="group" aria-label="Hero photo controls">
+        <div className="hero-controls" role="group" aria-label="Hero media controls">
           <span className="hero-count" aria-live="off">
             {String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
           </span>

@@ -12,7 +12,7 @@ const sectionNames: Record<string, string> = {
 };
 const fieldNames: Record<string, string> = {
   src: "Photo", w: "Width", h: "Height", collection: "Collection name", logoMark: "Small logo (menu bar)", whatsapp: "WhatsApp link (used by booking buttons)",
-  href: "Link", show: "Show this section", intro: "Opening animation",
+  href: "Link", video: "Hero video file", show: "Show this section", intro: "Opening animation",
   animations: "All animations", accent: "Accent colour", background: "Background colour (keep it dark)", kicker: "Small heading",
 };
 const label = (k: string) => fieldNames[k] ?? k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());

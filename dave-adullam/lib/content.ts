@@ -28,11 +28,12 @@ export const templates: Record<string, unknown> = {
   "services.steps": "",
 };
 
-export const imageKeys = ["image", "src", "logo", "logoMark"];
+export const imageKeys = ["image", "src", "logo", "logoMark", "video"];
 const linkKeys = ["href", "link", "whatsapp"];
 
 const okImage = (v: string) => v === "" || /^\/(?![\/\\])[\w\-./]*$/.test(v) || /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/[\w\-./%]+$/i.test(v);
 const okLink = (v: string) => v === "" || /^(https?:\/\/|mailto:|tel:)\S+$/i.test(v);
+const okVideoPath = (v: string) => /^\/(?:[\w-]+\/)*[\w-]+(?:\.[\w-]+)*\.(?:mp4|webm|mov|m4v)$/i.test(v);
 
 // Rebuilds the input in the shape of the defaults. Throws on unsafe or wrong values.
 export function clean(input: unknown, shape: unknown = defaults, path = ""): unknown {
@@ -57,13 +58,17 @@ export function clean(input: unknown, shape: unknown = defaults, path = ""): unk
     if (input.length > 5000) return fail("text is too long");
     if (imageKeys.includes(key) && !okImage(input)) return fail("upload the image, or use a path such as /img/name.jpg");
     // "cta.link" is the wording of a link, not an address.
-    if (linkKeys.includes(key) && path !== "cta.link" && !okLink(input)) return fail("links must start with https://, mailto: or tel:");
+    if (linkKeys.includes(key) && path !== "cta.link" && !okLink(input)
+      && !(path === "films.items.link" && okVideoPath(input))) {
+      return fail("links must start with https://, mailto: or tel:");
+    }
     if ((path === "theme.accent" || path === "theme.background") && !/^#[0-9a-f]{6}$/i.test(input)) return fail("use a colour such as #c4da54");
   }
   return input;
 }
 
 export function embedUrl(link: string): string | null {
+  if (okVideoPath(link)) return link;
   const drive = link.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/);
   if (drive) return `https://drive.google.com/file/d/${drive[1]}/preview`;
   const yt = link.match(/^https:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/);

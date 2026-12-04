@@ -8,6 +8,8 @@ export default function FilmSlider({ films }: { films: Film[] }) {
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
   const container = useRef<HTMLDivElement>(null);
+  const film = films[active];
+  const isVideo = /\.(mp4|webm|mov|m4v)$/i.test(film.url);
 
   useEffect(() => {
     const node = container.current;
@@ -19,17 +21,18 @@ export default function FilmSlider({ films }: { films: Film[] }) {
 
   useEffect(() => {
     if (films.length < 2 || paused || !inView || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => setActive((current) => (current + 1) % films.length), 8000);
-    return () => window.clearInterval(timer);
-  }, [films.length, inView, paused]);
+    const timer = window.setTimeout(() => setActive((current) => (current + 1) % films.length), isVideo ? 20_000 : 8000);
+    return () => window.clearTimeout(timer);
+  }, [films.length, inView, isVideo, paused, active]);
 
   const move = (offset: number) => setActive((current) => (current + offset + films.length) % films.length);
-  const film = films[active];
 
   return (
     <div className="film-slider" ref={container}>
       <div className="film-screen" key={film.url} data-reveal>
-        <iframe src={film.url} title={film.title} allow="autoplay; fullscreen" allowFullScreen />
+        {isVideo
+          ? <video src={film.url} title={film.title} controls playsInline preload="metadata" />
+          : <iframe src={film.url} title={film.title} allow="autoplay; fullscreen" allowFullScreen />}
       </div>
       <div className="film-slider-footer">
         <strong>{film.title}</strong>

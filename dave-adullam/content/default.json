@@ -45,6 +45,7 @@
     "title": "Visuals That Tell Stories.",
     "subtitle": "Documentary photography for people, institutions and communities.",
     "button": "View Gallery",
+    "video": "/IMG_2753.MP4",
     "slides": [
       {
         "image": "/img/portrait-session-02.jpg",
@@ -427,6 +428,10 @@
       {
         "title": "Afotamodi",
         "link": "https://drive.google.com/file/d/16cub5Cnq5iOu6oPGQhfrruE0xKviftKv/view"
+      },
+      {
+        "title": "IMG 2753",
+        "link": "/IMG_2753.MP4"
       }
     ]
   },

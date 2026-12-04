@@ -104,7 +104,8 @@ h2 { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 32px; }
 
 .film-slider { width: min(100%, 1000px); margin: auto; }
 .film-screen { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #151515; }
-.film-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.film-screen iframe, .film-screen video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.film-screen video { object-fit: contain; }
 .film-slider-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 16px; }
 .film-slider-footer > strong { font: 600 clamp(1.05rem, 2vw, 1.35rem) var(--font-display), sans-serif; }
 .film-controls { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .85rem; }
