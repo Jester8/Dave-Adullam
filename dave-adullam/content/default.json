@@ -45,33 +45,7 @@
     "title": "Visuals That Tell Stories.",
     "subtitle": "Documentary photography for people, institutions and communities.",
     "button": "View Gallery",
-    "video": "/IMG_2753.MP4",
-    "slides": [
-      {
-        "image": "/img/portrait-session-02.jpg",
-        "label": "Portrait"
-      },
-      {
-        "image": "/img/portrait-session-07.jpg",
-        "label": "Editorial"
-      },
-      {
-        "image": "/img/portrait-session-16.jpg",
-        "label": "Studio"
-      },
-      {
-        "image": "/img/portrait-session-21.jpg",
-        "label": "Portrait"
-      },
-      {
-        "image": "/img/portrait-session-28.jpg",
-        "label": "Environmental"
-      },
-      {
-        "image": "/img/portrait-session-30.jpg",
-        "label": "On Location"
-      }
-    ]
+    "video": "/IMG_2753.MP4"
   },
   "marquee": {
     "show": true,

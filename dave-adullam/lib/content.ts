@@ -15,7 +15,6 @@ export const templates: Record<string, unknown> = {
   "contact.phones": "",
   "contact.socials": { label: "", href: "" },
   "contact.portfolios": { label: "", href: "" },
-  "hero.slides": { image: "", label: "" },
   "marquee.words": "",
   "gallery.photos": { src: "", w: 1200, h: 1500, title: "", category: "Portrait", collection: "" },
   "films.items": { title: "", link: "" },
